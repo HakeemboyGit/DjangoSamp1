@@ -12,7 +12,7 @@ pipeline {
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/hakeemboy/USERNAMEDjangoSamp1.git'
+                    url: 'https://github.com/HakeemboyGit/DjangoSamp1.git'
             }
         }
 
