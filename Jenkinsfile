@@ -32,13 +32,14 @@ pipeline {
                     sh '''
                         set -eu
 
-                        tar czf app.tar.gz \
+                        tar czf /tmp/app.tar.gz \
                             --exclude=.git \
-                            --exclude=app.tar.gz \
                             .
 
-                        scp -i "$SSH_KEY" -o StrictHostKeyChecking=no app.tar.gz \
+                        scp -i "$SSH_KEY" -o StrictHostKeyChecking=no /tmp/app.tar.gz \
                             ${DEPLOY_USER}@${PROD_SERVER}:/tmp/app.tar.gz
+
+                        rm -f /tmp/app.tar.gz
 
                         ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no ${DEPLOY_USER}@${PROD_SERVER} \
                             "mkdir -p ${APP_DIR} && tar -xzf /tmp/app.tar.gz -C ${APP_DIR} && rm -f /tmp/app.tar.gz"
