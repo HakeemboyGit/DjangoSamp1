@@ -43,6 +43,12 @@ pipeline {
 
                         ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no ${DEPLOY_USER}@${PROD_SERVER} \
                             "mkdir -p ${APP_DIR} && tar -xzf /tmp/app.tar.gz -C ${APP_DIR} && rm -f /tmp/app.tar.gz"
+                            cd ${APP_DIR}
+                            if [ ! -d venv ]; then
+                                python3 -m venv venv
+                            fi
+                            ./venv/bin/pip install --upgrade pip
+                            ./venv/bin/pip install -r requirements.txt
                     '''
                 }
             }
